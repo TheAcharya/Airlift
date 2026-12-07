@@ -39,10 +39,9 @@ jobs:
         run: pip install setuptools==${{ env.BUILD_SETUPTOOLS_VERSION }}
 
       - name: Set up Poetry ${{ env.BUILD_POETRY_VERSION }}
-        uses: abatilo/actions-poetry@v3.0.2
-        with:
-          poetry-version: ${{ env.BUILD_POETRY_VERSION }}
-          poetry-plugins: poetry-plugin-export==${{ env.BUILD_POETRY_PLUGIN_EXPORT_VERSION }}
+        run: |
+          pip install poetry==${{ env.BUILD_POETRY_VERSION }} \
+            poetry-plugin-export==${{ env.BUILD_POETRY_PLUGIN_EXPORT_VERSION }}
 
       - name: Export requirements
         run: poetry export --without-hashes -f requirements.txt --output requirements.txt
